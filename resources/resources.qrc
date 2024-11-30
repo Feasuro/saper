@@ -1,0 +1,13 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="icons">
+        <file alias="exit">exit.png</file>
+        <file alias="flag">flag.png</file>
+        <file alias="glasses">glasses.png</file>
+        <file alias="mine">mine.png</file>
+        <file alias="question">question.png</file>
+        <file alias="sad">sad.png</file>
+        <file alias="smiley">smiley.png</file>
+        <file alias="wow">wow.png</file>
+    </qresource>
+</RCC>

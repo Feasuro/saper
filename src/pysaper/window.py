@@ -6,8 +6,9 @@ from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel,
                              QGridLayout, QToolBar, QSizePolicy, QDialog,
                              QMessageBox, QDialogButtonBox, QLineEdit)
 
-import records
 import game
+import records
+import resources
 
 class MainWindow(QMainWindow):
     """Provides window interface for playing saper"""
@@ -16,7 +17,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         #title, icon, timer and defaults
         self.setWindowTitle('Saper')
-        self.setWindowIcon(QIcon('./resources/mine.png'))
+        self.setWindowIcon(QIcon(':/icons/mine'))
         self.timerID = 0
         self.size = 20
         self.setProperty('question', False)
@@ -30,11 +31,11 @@ class MainWindow(QMainWindow):
     def ui_setup(self) -> None:
         """Arranges all window elements."""
         #icons
-        self.smiley = QIcon('./resources/smiley.png')
-        self.sad = QIcon('./resources/sad.png')
-        self.wow = QIcon('./resources/wow.png')
-        self.glasses = QIcon('./resources/glasses.png')
-        self.close = QIcon('./resources/exit.png')
+        self.smiley = QIcon(':/icons/smiley')
+        self.sad = QIcon(':/icons/sad')
+        self.wow = QIcon(':/icons/wow')
+        self.glasses = QIcon(':/icons/glasses')
+        self.close = QIcon(':/icons/exit')
         #actions
         self.new = QAction(self.smiley, '&New', self)
         self.new.setShortcut('Ctrl+N')

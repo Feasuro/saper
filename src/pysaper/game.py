@@ -86,12 +86,12 @@ class Board(QWidget):
         super().__init__()
         #icons
         self.noicon = QIcon()
-        self.flag = QIcon('./resources/flag.png')
-        self.flag.addFile('./resources/flag.png', mode=QIcon.Mode.Disabled)
-        self.mine = QIcon('./resources/mine.png')
-        self.mine.addFile('./resources/mine.png', mode=QIcon.Mode.Disabled)
-        self.qmark = QIcon('./resources/question.png')
-        self.qmark.addFile('./resources/question.png', mode=QIcon.Mode.Disabled)
+        self.flag = QIcon(':/icons/flag')
+        self.flag.addFile(':/icons/flag', mode=QIcon.Mode.Disabled)
+        self.mine = QIcon(':/icons/mine')
+        self.mine.addFile(':/icons/mine', mode=QIcon.Mode.Disabled)
+        self.qmark = QIcon(':/icons/question')
+        self.qmark.addFile(':/icons/question', mode=QIcon.Mode.Disabled)
         #counters
         self.bombcount = bombcount
         self.wincounter = rows * cols
