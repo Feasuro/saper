@@ -1,0 +1,40 @@
+[project]
+name = "pysaper"
+dynamic = ["version"]
+description = "Saper game python implementation"
+authors = [
+    { name="Feasuro", email="feasuro@pm.me" },
+]
+license = {text = "GPL-3.0-or-later"}
+readme = "README.md"
+dependencies = [
+    "PyQt6>=6.7.0",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: OS Independent",
+    "Environment :: X11 Applications :: Qt",
+    "Topic :: Games/Entertainment :: Board Games",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: English",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project.gui-scripts]
+pysaper = "pysaper.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["pysaper"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pysaper.__version__"}
+
+[project.urls]
+Homepage = "https://github.com/Feasuro/saper"
+Issues = "https://github.com/Feasuro/saper/issues"
