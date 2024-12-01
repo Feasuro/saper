@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 """Module for handling records in csv database"""
 
+import os
 import csv
 import time
 
@@ -8,7 +9,10 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QLabel,
                              QGridLayout, QMessageBox, QInputDialog)
 
-RECORDS_PATH = './records.csv'
+default_path = '/var/games/pysaper/records.csv'
+RECORDS_PATH = os.getenv('RECORDS_PATH', default=default_path)
+if not os.access(RECORDS_PATH, os.R_OK | os.W_OK):
+    RECORDS_PATH = os.path.join(os.path.dirname(__file__), 'records.csv')
 FIELDNAMES = ['mode', 'date', 'name', 'time']
 
 def convert_seconds(seconds: int | str) -> str:

@@ -32,6 +32,7 @@ build() {
 package() {
   cd "${srcdir}/${pkgname}"
   python -m installer --destdir="${pkgdir}" dist/*.whl
+  install -Dm0666 /dev/null "${pkgdir}/var/games/pysaper/records.csv"
   install -Dm0644 "resources/mine.png" "${pkgdir}/usr/share/icons/hicolor/96x96/apps/${pkgname}.png"
   install -Dm0644 -t "${pkgdir}/usr/share/applications/" "${pkgname}.desktop"
 }
