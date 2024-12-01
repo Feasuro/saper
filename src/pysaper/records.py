@@ -9,10 +9,10 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QLabel,
                              QGridLayout, QMessageBox, QInputDialog)
 
-default_path = '/var/games/pysaper/records.csv'
-RECORDS_PATH = os.getenv('RECORDS_PATH', default=default_path)
-if not os.access(RECORDS_PATH, os.R_OK | os.W_OK):
-    RECORDS_PATH = os.path.join(os.path.dirname(__file__), 'records.csv')
+
+default_dir = '/var/games/pysaper'
+_dir = default_dir if os.access(default_dir, os.R_OK | os.W_OK) else os.path.dirname(__file__)
+RECORDS_PATH = os.getenv('RECORDS_PATH', default=os.path.join(_dir, 'records.csv'))
 FIELDNAMES = ['mode', 'date', 'name', 'time']
 
 def convert_seconds(seconds: int | str) -> str:
